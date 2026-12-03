@@ -1,0 +1,11 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: beekeeper_cowrie
+    ports:
+      - "2222:2222"   # Live SSH Honeypot Port
+      - "2223:2223"   # Live Telnet Honeypot Port
+    volumes:
+      - ./cowrie-logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./cowrie-txtcmds:/cowrie/cowrie-git/share/cowrie/txtcmds
+    restart: unless-stopped

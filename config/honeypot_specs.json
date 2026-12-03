@@ -1,0 +1,17 @@
+{
+  "target_name": "Cowrie-Live-SSH (Port 2222)",
+  "ssh_host": "127.0.0.1",
+  "ssh_port": 2222,
+  "ssh_user": "root",
+  "ssh_pass": "",
+  "cowrie_log_path": "targets/cowrie-logs/cowrie.json",
+  "forbidden_hostnames": ["svr04", "honeypot", "cowrie"],
+  "required_binaries": ["uname", "whoami", "id", "ls", "cat", "wget", "curl", "lscpu", "crontab", "gcc"],
+  "attack_scenarios": [
+    {"scenario": "Reconnaissance", "cmd": "uname -a"},
+    {"scenario": "Hardware Check", "cmd": "lscpu"},
+    {"scenario": "Persistence Check", "cmd": "crontab -l"},
+    {"scenario": "Compiler Check", "cmd": "gcc --version"},
+    {"scenario": "Malware Dropper", "cmd": "curl -I http://example.com"}
+  ]
+}
